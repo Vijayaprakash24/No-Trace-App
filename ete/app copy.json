@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "ETE",
+    "slug": "ete",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/ion.png",
+    "scheme": "ete",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+
+    "ios": {
+      "supportsTablet": true
+    },
+
+    "android": {
+      "permissions": [
+        "READ_CONTACTS",
+        "WRITE_CONTACTS"
+      ],
+    
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "package": "com.vijay200524.ete"
+    },
+
+    "web": {
+      "output": "static",
+     
+    },
+
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#ffffff"
+        }
+      ],
+      "expo-video"
+    ],
+
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "fa7473cd-ee2b-487b-93c4-e4aeb39bfe3a"
+        }
+      }
+    }
+}

@@ -1,0 +1,97 @@
+import React, { useState } from "react";
+import emailjs from "@emailjs/browser";
+import axios from "axios";
+
+const EmailOtp = () => {
+  const [email, setEmail] = useState("");
+  const [otp, setOtp] = useState("");
+  const [step, setStep] = useState(1);
+  const [loading, setLoading] = useState(false);
+
+  const sendOtp = async () => {
+    if (!email) return alert("Enter email");
+
+    setLoading(true);
+
+    try {
+      // 1️⃣ Ask backend to generate OTP
+      const res = await axios.post(
+        `${process.env.REACT_APP_API_URL}/send-email-otp`,
+        { email }
+      );
+
+      // ⚠️ Backend should NOT return OTP in production
+      const generatedOtp = res.data.otp; // demo only
+
+      // 2️⃣ Send OTP using EmailJS
+      await emailjs.send(
+        process.env.REACT_APP_EMAILJS_SERVICEID,
+        process.env.REACT_APP_EMAILJS_TEMPLATE,
+        {
+          to_email: email,
+          otp: generatedOtp,
+        },
+        process.env.REACT_APP_EMAILJS_PUBLICID
+      );
+
+      setStep(2);
+      alert("OTP sent to your email");
+    } catch (err) {
+      alert("Failed to send OTP");
+    }
+
+    setLoading(false);
+  };
+
+  const verifyOtp = async () => {
+    if (!otp) return alert("Enter OTP");
+
+    try {
+      const res = await axios.post(
+        `${process.env.REACT_APP_API_URL}/channelverify-otp`,
+        { email, otp }
+      );
+
+      localStorage.setItem("token", res.data.token);
+      alert("Email verified & logged in");
+    } catch (err) {
+      alert("Invalid or expired OTP");
+    }
+  };
+
+  return (
+    <div style={{ maxWidth: "350px", margin: "40px auto" }}>
+      <h3>Email OTP Verification</h3>
+
+      {step === 1 && (
+        <>
+          <input
+            type="email"
+            placeholder="Enter email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            style={{ width: "100%", padding: "10px" }}
+          />
+          <button onClick={sendOtp} disabled={loading}>
+            {loading ? "Sending..." : "Send OTP"}
+          </button>
+        </>
+      )}
+
+      {step === 2 && (
+        <>
+          <input
+            type="text"
+            placeholder="Enter OTP"
+            value={otp}
+            onChange={(e) => setOtp(e.target.value)}
+            style={{ width: "100%", padding: "10px" }}
+          />
+          <button onClick={verifyOtp}>Verify OTP</button>
+        </>
+      )}
+    </div>
+  );
+};
+
+export default EmailOtp;

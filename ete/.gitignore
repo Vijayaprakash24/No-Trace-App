@@ -32,8 +32,9 @@ yarn-error.*
 
 # local env files
 .env
-.env*.local
 server/.env
+.env*.local
+
 
 # typescript
 *.tsbuildinfo
